@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sweetuu ❤️!</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0b112b;
+            color: white;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        #container {
+            text-align: center;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #ff00ea;
+        }
+
+        .counter {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            font-size: 1.2rem;
+        }
+
+        .counter span {
+            font-weight: bold;
+            color: #ffcc00;
+        }
+
+        /* Floating Balloons */
+        .balloon {
+            position: absolute;
+            bottom: -150px;
+            width: 100px;
+            height: 120px;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: float 10s infinite ease-in;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(20deg); opacity: 0; }
+        }
+
+        /* Heart Tree Effect */
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            animation: heart-grow 4s forwards;
+        }
+
+        @keyframes heart-grow {
+            0% { transform: scale(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: scale(1.5) translateY(-50px); opacity: 0.8; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <h1>HAPPY BIRTHDAY SWEETUU 💕</h1>
+        <div class="counter">
+        <p style="margin-top: 20px; font-style: italic;">It's been </p>
+            <span id="days">0</span> Days 
+            <span id="hours">0</span> Hours 
+            <span id="minutes">0</span> Minutes
+        <p style="margin-top: 20px; font-style: italic;">since my baby entered this world ❤️</p>    
+        </div>
+        <p style="margin-top: 20px; font-style: italic;"> Yayyy!! You're finally 21 now sweetuu😁 now you can bully me for being a year younger than you for the next 7 months hahaha 😁😜 May god bless you with abundance of happiness, health and prosperity! I'm very lucky to have a special place in your heart, you'll always have me as your biggest supporter and fan bae❤️ Dada will keep you happy and give you everything you deserve 🥰 Wishing you a very happy birthday my cutie pie 🍰🥳 achive everything you wanted to, i'm all here with you honey😘 you made my world a better place to live ❤️ Happy Birthday once again my better half 🫶🏻 23rd March will always be a special day to me, just like a festival 🥰 I thank god for blessing me with you honey, with you- LIFE IS BEAUTIFUL❤️ </p>
+    </div>
+
+    <script>
+        // Set Birth Date here (YYYY, MM-1, DD)
+        const birthDate = new Date(2005, 3, 23); // Example: April 15, 2004
+
+        function updateCounter() {
+            const now = new Date();
+            const diff = now - birthDate;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+
+            document.getElementById('days').innerText = days;
+            document.getElementById('hours').innerText = hours;
+            document.getElementById('minutes').innerText = minutes;
+        }
+
+        setInterval(updateCounter, 1000);
+
+        // Create Balloons
+        function createBalloon() {
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            balloon.style.left = Math.random() * 100 + 'vw';
+            balloon.style.backgroundColor = `hsl(${Math.random() * 360}, 70%, 60%)`;
+            balloon.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            document.body.appendChild(balloon);
+            setTimeout(() => balloon.remove(), 10000);
+        }
+
+        setInterval(createBalloon, 1500);
+
+        // Heart Tree Animation (Simple Version)
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = (Math.random() * 40 + 30) + 'vw'; // Center area
+            heart.style.top = (Math.random() * 40 + 30) + 'vh';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>
